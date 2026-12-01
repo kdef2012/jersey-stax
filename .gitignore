@@ -1,0 +1,6 @@
+# Unused source photos / scratch folders (not needed on the live site)
+/*.jpg
+/hh/
+.vercel
+Thumbs.db
+desktop.ini

@@ -1,0 +1,551 @@
+/* ==========================================================================
+   JERSEY STAX - CUSTOM STYLESHEET
+   Brand Colors: Royal Blue, Vibrant Yellow, Grill Black & White Accents
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400&family=Permanent+Marker&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --brand-blue: #0b3fa6;
+    --brand-blue-dark: #072361;
+    --brand-blue-deep: #051838;
+    --brand-yellow: #ffcc00;
+    --brand-yellow-bright: #ffe033;
+    --brand-yellow-dark: #d9a300;
+    --brand-black: #0d1117;
+    --brand-grill: #161b22;
+    --neon-red: #ff2a55;
+    --neon-yellow: #ffea00;
+    --diamond-metal: #2d3748;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--brand-black);
+    color: #f3f4f6;
+    overflow-x: hidden;
+}
+
+.font-bebas {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+}
+
+.font-marker {
+    font-family: 'Permanent Marker', cursive;
+}
+
+.font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Texture Overlays */
+.bg-asphalt {
+    background-color: #0d1117;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+.diamond-plate-border {
+    background: linear-gradient(135deg, #374151 25%, #1f2937 25%, #1f2937 50%, #374151 50%, #374151 75%, #1f2937 75%, #1f2937 100%);
+    background-size: 16px 16px;
+    border-top: 3px solid #6b7280;
+    border-bottom: 3px solid #111827;
+}
+
+/* Neon Signs & Glows */
+.neon-open {
+    color: #fff;
+    text-shadow: 
+        0 0 4px #fff,
+        0 0 10px var(--neon-red),
+        0 0 20px var(--neon-red),
+        0 0 35px var(--neon-red),
+        0 0 50px var(--neon-red);
+    animation: neonFlicker 3.5s infinite alternate;
+}
+
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 
+            0 0 4px #fff,
+            0 0 10px var(--neon-red),
+            0 0 20px var(--neon-red),
+            0 0 35px var(--neon-red);
+    }
+    20%, 24%, 55% {
+        opacity: 0.35;
+        text-shadow: none;
+    }
+}
+
+.neon-yellow-text {
+    color: #fff;
+    text-shadow: 
+        0 0 5px #fff,
+        0 0 12px var(--brand-yellow),
+        0 0 25px var(--brand-yellow);
+}
+
+.blue-glow-box {
+    box-shadow: 0 10px 30px -10px rgba(11, 63, 166, 0.6);
+}
+
+.yellow-glow-box {
+    box-shadow: 0 10px 35px -8px rgba(255, 204, 0, 0.5);
+}
+
+/* Food Truck Facade 2.5D Construction */
+.truck-stage {
+    perspective: 1000px;
+}
+
+.truck-facade {
+    background: linear-gradient(180deg, #1046ba 0%, #082d79 70%, #051d52 100%);
+    border: 4px solid #1e5ad9;
+    box-shadow: 
+        0 25px 60px -15px rgba(0, 0, 0, 0.9),
+        inset 0 2px 15px rgba(255, 255, 255, 0.25);
+    position: relative;
+    border-radius: 1.5rem 1.5rem 0.5rem 0.5rem;
+}
+
+/* Hydraulic Awning */
+.truck-awning {
+    background: repeating-linear-gradient(
+        45deg,
+        #0b3fa6,
+        #0b3fa6 20px,
+        #ffcc00 20px,
+        #ffcc00 40px
+    );
+    box-shadow: 0 14px 25px rgba(0, 0, 0, 0.7);
+    transform-origin: top center;
+    transition: transform 0.4s ease;
+}
+
+.truck-awning:hover {
+    transform: rotateX(8deg);
+}
+
+/* Service Window Glass */
+.service-window {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.85) 40%, rgba(10, 15, 30, 0.95) 100%);
+    backdrop-filter: blur(2px);
+    border: 3px solid #64748b;
+    position: relative;
+    overflow: hidden;
+}
+
+.stainless-counter {
+    background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 45%, #64748b 80%, #334155 100%);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5);
+    border-top: 2px solid #f8fafc;
+    border-bottom: 2px solid #1e293b;
+}
+
+/* Counter Call Bell */
+.service-bell {
+    cursor: pointer;
+    transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-bell:active {
+    transform: scale(0.92) translateY(3px);
+}
+
+.bell-dome {
+    background: radial-gradient(circle at 35% 30%, #fff 0%, #facc15 30%, #b45309 85%, #78350f 100%);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Chalkboard Texture */
+.chalkboard {
+    background: #192024;
+    background-image: 
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03), transparent);
+    background-size: 8px 8px, 100% 100%;
+    border: 3px solid #854d0e;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+    font-family: 'Permanent Marker', cursive;
+    color: #fef08a;
+}
+
+/* Dual Pricing Option Cards */
+.pricing-card {
+    border: 2px solid #374151;
+    background-color: #161c24;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.pricing-card:hover {
+    border-color: var(--brand-blue);
+    transform: translateY(-2px);
+}
+
+.pricing-card.selected {
+    border-color: var(--brand-yellow);
+    background: linear-gradient(180deg, rgba(255, 204, 0, 0.12) 0%, rgba(22, 28, 36, 0.95) 100%);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+    background: #233876;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-yellow);
+}
+
+/* Kool-Aid Drink Mixer Cup */
+.koolaid-cup {
+    width: 140px;
+    height: 220px;
+    border: 5px solid rgba(255, 255, 255, 0.5);
+    border-top: none;
+    border-radius: 0 0 25px 25px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.koolaid-liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 85%;
+    transition: all 0.5s ease;
+}
+
+.liquid-blueberry {
+    background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 70%, #1e3a8a 100%);
+}
+
+.liquid-tropical {
+    background: linear-gradient(180deg, #fb7185 0%, #e11d48 70%, #9f1239 100%);
+}
+
+.liquid-swirl {
+    background: linear-gradient(180deg, #38bdf8 0%, #a855f7 45%, #e11d48 90%);
+}
+
+.ice-cube {
+    width: 26px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    backdrop-filter: blur(1px);
+    position: absolute;
+    animation: floatIce 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatIce {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-8px) rotate(8deg); }
+}
+
+/* Thermal Kitchen Receipt Styling */
+.thermal-receipt {
+    background-color: #fbfbfa;
+    color: #111;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border-top: 6px dashed #ccc;
+    border-bottom: 6px dashed #ccc;
+    position: relative;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(255, 204, 0, 0.85); }
+}
+
+.pulse-gold {
+    animation: pulseGlow 2.2s infinite;
+}
+
+/* Leaflet Map Dark Styling */
+.dark-map .leaflet-tile {
+    filter: brightness(0.65) invert(1) contrast(3) hue-rotate(200deg) saturate(0.35);
+}
+
+/* ==========================================================================
+   LIVE STAX INGREDIENT VISUALIZER & DYNAMIC STACKER
+   ========================================================================== */
+.stax-layer {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+}
+.stax-layer:hover {
+    transform: scale(1.02);
+}
+.stax-layer-active {
+    animation: layerDropIn 0.35s ease-out;
+}
+@keyframes layerDropIn {
+    0% { transform: translateY(-8px) scale(0.96); opacity: 0.3; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.stax-layer-pulse {
+    animation: layerPulse 0.4s ease-out;
+}
+@keyframes layerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+
+.stax-layer-fries {
+    background: linear-gradient(90deg, rgba(234, 179, 8, 0.25) 0%, rgba(250, 204, 21, 0.4) 50%, rgba(234, 179, 8, 0.25) 100%);
+    border: 2px solid #facc15;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.3);
+}
+
+.stax-layer-cheese {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.3) 0%, rgba(251, 191, 36, 0.4) 100%);
+    border: 1.5px solid #fbbf24;
+}
+
+.stax-layer-meat {
+    background: linear-gradient(90deg, rgba(120, 53, 15, 0.35) 0%, rgba(69, 26, 3, 0.5) 100%);
+    border: 1.5px solid #92400e;
+}
+
+.stax-layer-bread {
+    background: linear-gradient(90deg, rgba(217, 119, 6, 0.25) 0%, rgba(180, 83, 9, 0.35) 100%);
+    border: 1.5px solid #d97706;
+}
+
+.stax-layer-salad {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.35) 100%);
+    border: 1.5px solid #10b981;
+}
+
+.stax-layer-removed {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px dashed rgba(239, 68, 68, 0.4);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   REALISTIC FOOD TRUCK TRAILER STYLING
+   Modeled directly from Jersey Stax authentic royal blue trailer exterior
+   ========================================================================== */
+.truck-body-real {
+    background: 
+        linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 6%, transparent 92%, rgba(0, 0, 0, 0.5) 100%),
+        linear-gradient(180deg, #1046ba 0%, #0b3fa6 35%, #082d79 70%, #051d52 100%);
+    box-shadow: 
+        0 35px 80px -20px rgba(0, 0, 0, 0.95),
+        inset 0 2px 8px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 15px rgba(0, 0, 0, 0.7);
+    border: 3px solid #1e5ad9;
+    position: relative;
+}
+
+/* Top Extruded Aluminum Gutter Rail with Coach Clearance Lights */
+.truck-aluminum-trim {
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #94a3b8 55%, #64748b 100%);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    border-bottom: 2px solid #475569;
+}
+
+/* Hydraulic Lift-Up Awning Flap with Metal Piston Struts */
+.hydraulic-awning-flap {
+    background: linear-gradient(180deg, #0b3fa6 0%, #082d79 100%);
+    border-top: 3px solid #facc15;
+    border-bottom: 4px solid #1e293b;
+    box-shadow: 0 16px 25px -5px rgba(0, 0, 0, 0.8);
+    transform-origin: top center;
+}
+
+.hydraulic-piston {
+    width: 6px;
+    background: linear-gradient(90deg, #64748b 0%, #cbd5e1 40%, #ffffff 60%, #475569 100%);
+    border-radius: 3px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Authentic Diamond Plate Skirting */
+.diamond-plate-real {
+    background: 
+        repeating-linear-gradient(45deg, #475569 0px, #475569 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, #334155 0px, #334155 2px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #94a3b8 0%, #64748b 35%, #475569 70%, #334155 100%);
+    border-top: 2px solid #cbd5e1;
+    border-bottom: 3px solid #0f172a;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), 0 8px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* DOT Red/White Reflective Safety Tape */
+.dot-safety-tape {
+    background: repeating-linear-gradient(
+        90deg,
+        #dc2626 0px,
+        #dc2626 35px,
+        #f8fafc 35px,
+        #f8fafc 70px
+    );
+    height: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Tandem Trailer Wheel with White 8-Spoke Rim & Black Tire */
+.trailer-tire {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #27272a 55%, #18181b 75%, #09090b 100%);
+    border-radius: 50%;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.95), inset 0 0 12px rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #18181b;
+}
+
+.trailer-rim-white {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, #f1f5f9 0%, #ffffff 65%, #cbd5e1 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 2px 5px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #94a3b8;
+    position: relative;
+}
+
+.trailer-hubcap-chrome {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ffffff 0%, #cbd5e1 50%, #64748b 100%);
+    border-radius: 50%;
+    border: 1.5px solid #334155;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Realistic Wheel Well Fender */
+.trailer-fender {
+    background: linear-gradient(180deg, #092c75 0%, #051a44 100%);
+    border-top: 3px solid #1e5ad9;
+    border-left: 2px solid #1e5ad9;
+    border-right: 2px solid #1e5ad9;
+    box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.8);
+    border-radius: 20px 20px 0 0;
+}
+
+/* Laminated Food Photo Card Decals on Truck Wall */
+.truck-photo-card {
+    background: #ffffff;
+    padding: 3px;
+    border-radius: 6px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6), 0 1px 3px rgba(0, 0, 0, 0.4);
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.truck-photo-card:hover {
+    transform: rotate(0deg) scale(1.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.8);
+    z-index: 20;
+}
+
+/* Louvered Ventilation Vents */
+.truck-vent-louver {
+    background: linear-gradient(180deg, #475569 0%, #1e293b 50%, #0f172a 100%);
+    border: 1.5px solid #64748b;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Oval Exterior Coach Porch Light Mounted on Trailer Wall */
+.coach-light-wall {
+    width: 22px;
+    height: 38px;
+    background: radial-gradient(ellipse at center, #fffbeb 0%, #fef3c7 40%, #e2e8f0 75%, #94a3b8 100%);
+    border: 2px solid #64748b;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(254, 240, 138, 0.6), 0 3px 6px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+.coach-light-wall::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: #cbd5e1;
+}
+
+/* Authentic Shrunk Exterior Vinyl Decal on Trailer Paint */
+.vinyl-decal-truck {
+    border: 3.5px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.7),
+        0 2px 6px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    background: #090d16;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.vinyl-decal-truck:hover {
+    transform: scale(1.03);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85);
+}
+
+/* Red Neon OPEN Sign for Service Window */
+.neon-open-sign {
+    color: #ff3366;
+    text-shadow: 
+        0 0 5px #ff0044,
+        0 0 10px #ff0044,
+        0 0 20px #ff0044;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    border: 1.5px solid #ff0044;
+    border-radius: 6px;
+    padding: 2px 8px;
+    box-shadow: inset 0 0 8px rgba(255, 0, 68, 0.4), 0 0 12px rgba(255, 0, 68, 0.5);
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Trailer Panel Vertical Seams with Rivets */
+.trailer-panel-seam {
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Rubber Wheel Chocks Under Trailer Tires */
+.wheel-chock {
+    width: 20px;
+    height: 12px;
+    background: #09090b;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+}
+.wheel-chock-rev {
+    width: 20px;
+    height: 12px;
+    background: #09090b;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.9);
+}
+

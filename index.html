@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jersey Stax | New Jersey Flavor ★ North Carolina Savor</title>
+    <meta name="description" content="Jersey Stax - Fresh. Made to Order. Loaded with Flavor. Home of the Chopped Cheese, Stax Style with fries inside, and Famous Oxtail Cheesesteaks!">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0b3fa6',
+                            'blue-dark': '#072361',
+                            'blue-deep': '#051838',
+                            yellow: '#ffcc00',
+                            'yellow-bright': '#ffe033',
+                            'yellow-dark': '#d9a300',
+                            black: '#0d1117',
+                            grill: '#161b22'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Leaflet Map CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Chart.js for Business Analytics Data Center -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-asphalt text-slate-100 antialiased selection:bg-yellow-400 selection:text-black">
+
+    <!-- TOP TICKER BAR -->
+    <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-950 border-b border-yellow-400/30 text-yellow-300 py-1.5 px-4 text-xs font-bold tracking-wider flex items-center justify-between overflow-x-auto whitespace-nowrap">
+        <div class="flex items-center gap-4 mx-auto">
+            <span>★ NEW JERSEY FLAVOR ★ NORTH CAROLINA SAVOR</span>
+            <span class="text-white/40">•</span>
+            <span class="text-white">FRESH. MADE TO ORDER. LOADED WITH FLAVOR.</span>
+            <span class="text-white/40">•</span>
+            <span class="flex items-center gap-1 text-white">
+                <i class="lucide-phone w-3.5 h-3.5 text-yellow-400"></i>
+                <a href="tel:336-712-7945" class="hover:underline">336-712-7945</a>
+            </span>
+            <span class="text-white/40">•</span>
+            <span class="bg-yellow-400 text-black px-2 py-0.5 rounded text-[10px] font-black uppercase">
+                Jersey Built Different
+            </span>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-700 via-blue-600 to-yellow-400 p-0.5 shadow-lg group-hover:scale-105 transition-transform overflow-hidden">
+                    <img src="assets/images/jersey-stax-avatar.jpg" alt="Jersey Stax Official Logo" class="w-full h-full object-cover rounded-[14px]">
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="font-bebas text-3xl tracking-wide text-white group-hover:text-yellow-400 transition-colors">
+                            JERSEY <span class="text-yellow-400">STAX</span>
+                        </span>
+                    </div>
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold -mt-1">
+                        By Righteous Eatz Catering, LLC
+                    </div>
+                </div>
+            </a>
+
+            <!-- Status Badge (Live Indicator - Clickable to open Owner Portal) -->
+            <button onclick="toggleOwnerModal()" id="header-status-badge" 
+                    class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/50 hover:border-yellow-400/80 text-emerald-400 text-xs font-bold transition-all cursor-pointer group"
+                    title="Click to Open Owner Command Center">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="group-hover:text-yellow-400 transition-colors">TRUCK IS OPEN & GRILLIN'</span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-slate-300">
+                <a href="#food-truck-front" class="hover:text-yellow-400 transition-colors">The Truck Window</a>
+                <a href="#interactive-menu" class="hover:text-yellow-400 transition-colors">Menu & Stax</a>
+                <a href="#truck-tracker" class="hover:text-yellow-400 transition-colors">Live GPS Tracker</a>
+                <a href="#secret-menu" class="hover:text-yellow-400 transition-colors text-amber-300 flex items-center gap-1">
+                    <span>Oxtail Drop</span>
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                </a>
+                <a href="#koolaid-lab" class="hover:text-yellow-400 transition-colors">Kool-Aid Lab</a>
+                <a href="#catering" class="hover:text-yellow-400 transition-colors">Catering</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <!-- Sound System Toggle -->
+                <button id="sound-toggle-btn" 
+                        class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 transition-colors flex items-center gap-1.5"
+                        title="Toggle Sound Effects">
+                    <i class="lucide-volume-2 w-5 h-5 text-yellow-400 animate-pulse"></i>
+                    <span class="hidden sm:inline text-xs font-bold text-yellow-400">Sound: ON</span>
+                </button>
+
+                <!-- Admin / Owner Command Portal Button -->
+                <button onclick="toggleOwnerModal()" 
+                        class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-yellow-400/60 transition-colors flex items-center gap-1.5"
+                        title="Owner Command Center">
+                    <i class="lucide-shield w-5 h-5 text-yellow-400"></i>
+                    <span class="hidden xl:inline text-xs font-bold text-yellow-400">Admin</span>
+                </button>
+
+                <!-- Stax Bag / Cart Button -->
+                <button onclick="openCartModal()" 
+                        class="relative py-2.5 px-4 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-2 transition-transform active:scale-95">
+                    <i class="lucide-shopping-bag w-4 h-4"></i>
+                    <span class="hidden sm:inline">My Stax Bag</span>
+                    <span id="cart-badge-count" class="bg-black text-yellow-400 rounded-full px-2 py-0.5 text-xs font-black">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: INTERACTIVE 2.5D FOOD TRUCK WINDOW SIMULATOR -->
+    <section id="food-truck-front" class="relative pt-8 pb-16 overflow-hidden">
+        <!-- Ambient lighting -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <!-- Headline -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 px-3.5 py-1 rounded-full text-yellow-400 text-xs font-black uppercase tracking-widest mb-3">
+                    <span class="text-base">🚚</span> Step Right Up to the Window
+                </div>
+                <h1 class="font-bebas text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white leading-none">
+                    STEP UP TO <span class="text-yellow-400 drop-shadow-[0_4px_25px_rgba(255,204,0,0.4)]">JERSEY STAX</span>
+                </h1>
+                <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mt-2 font-medium">
+                    New Jersey's iconic chopped cheeses, hand-stacked with crispy golden seasoned fries inside, split-griddled jumbo dogs, and slow-simmered fall-off-the-bone oxtails!
+                </p>
+            </div>
+
+            <!-- REALISTIC ROYAL BLUE FOOD TRUCK TRAILER (PHOTOGRAPHIC REALISM) -->
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-500/80 bg-slate-950 group">
+                <!-- Top Extruded Aluminum Roof Rail & Clearance Lights -->
+                <div class="truck-aluminum-trim px-4 sm:px-6 py-2 flex items-center justify-between text-slate-800 relative z-20">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span class="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
+                        <span class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest font-mono text-slate-800">★ JERSEY STAX MOBILE KITCHEN ★</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-700 hidden sm:inline">DOT 7127945 • BY RIGHTEOUS EATZ CATERING, LLC</span>
+                        <span class="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
+                    </div>
+                </div>
+
+                <!-- Photorealistic Food Truck Counter Experience with Founders & Real Food -->
+                <div class="relative w-full aspect-[16/9] overflow-hidden bg-slate-950">
+                    <img src="assets/images/counter-pov-experience.jpg" 
+                         alt="Jersey Stax First-Person Counter POV Experience with Founders" 
+                         class="w-full h-full object-cover object-center select-none" />
+
+                    <!-- Top Left Service Window Open & Welcome Banner Overlay -->
+                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex flex-col gap-2 max-w-xs sm:max-w-sm">
+                        <div class="inline-flex items-center gap-2 bg-slate-950/85 backdrop-blur-md border border-emerald-400/80 px-2.5 py-1 rounded-xl shadow-xl w-fit">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="font-bebas text-sm sm:text-base tracking-wider text-emerald-400">WINDOW OPEN</span>
+                            <span class="text-[10px] font-mono text-slate-300 font-bold hidden sm:inline">★ #1 ORDER HERE</span>
+                        </div>
+                        <div class="p-2 sm:p-2.5 rounded-2xl bg-slate-950/90 backdrop-blur-md border border-yellow-400/70 shadow-2xl flex items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl sm:text-2xl animate-bounce">👋</span>
+                                <div class="leading-tight">
+                                    <div class="text-xs sm:text-sm font-black text-white font-outfit">"Step right up!"</div>
+                                    <div class="text-[10px] sm:text-[11px] text-yellow-400 font-semibold">New Jersey Flavor ★ NC Savor</div>
+                                </div>
+                            </div>
+                            <a href="#interactive-menu" 
+                               class="py-1 px-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-[11px] sm:text-xs uppercase tracking-wider shadow whitespace-nowrap transition-transform active:scale-95">
+                                Order ↓
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- INTERACTIVE COUNTER BELL HOTSPOT (Positioned directly over the brass bell on the counter) -->
+                    <button onclick="triggerServiceBell()" 
+                            id="counter-bell-hotspot"
+                            class="service-bell-trigger absolute top-[74%] left-[28.6%] -translate-x-1/2 -translate-y-1/2 z-30 group/bell cursor-pointer focus:outline-none transition-transform hover:scale-110 active:scale-90"
+                            title="Tap to Ring Brass Counter Bell!">
+                        <!-- Pulsing Ripple Rings -->
+                        <span class="absolute -inset-3 rounded-full bg-yellow-400/60 animate-ping pointer-events-none"></span>
+                        <span class="absolute -inset-6 rounded-full bg-amber-500/40 animate-pulse pointer-events-none"></span>
+                        
+                        <!-- Golden Hotspot Pill directly on the bell -->
+                        <div class="relative flex items-center gap-1.5 bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-slate-950 px-3.5 py-1.5 rounded-full shadow-[0_0_25px_rgba(250,204,21,1)] border-2 border-white font-black text-[11px] sm:text-xs uppercase tracking-wider animate-bounce select-none">
+                            <span class="text-base sm:text-lg">🛎️</span>
+                            <span>TAP TO RING!</span>
+                        </div>
+                    </button>
+
+                    <!-- Fresh Chopped Cheese Hotspot Callout (Bottom Center) -->
+                    <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 hidden md:flex items-center gap-2 bg-slate-950/85 backdrop-blur-md border border-amber-400/60 px-3 py-1 rounded-full shadow-xl">
+                        <span class="text-xs">🔥</span>
+                        <span class="font-bold text-[11px] text-yellow-300 uppercase tracking-wide">Fresh Chopped Cheese + Fries Hand-Stacked Inside</span>
+                    </div>
+
+                    <!-- Call or Text Ahead Badge (Bottom Right of Truck) -->
+                    <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 hidden md:flex items-center gap-2 p-2 rounded-xl bg-slate-950/90 backdrop-blur-md border border-blue-400/40 shadow-xl">
+                        <span class="text-xs text-yellow-400">📞</span>
+                        <div class="leading-tight text-right">
+                            <div class="text-[9px] font-bold text-slate-300 uppercase">Call / Text Ahead</div>
+                            <div class="font-bebas text-base text-yellow-400 tracking-wider">336-712-7945</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOT Red/White Reflective Safety Tape Along Bottom Edge -->
+                <div class="dot-safety-tape"></div>
+
+                <!-- Trailer Ground Shadow -->
+                <div class="w-full h-3 bg-gradient-to-b from-black/80 to-transparent blur-[2px]"></div>
+            </div>
+
+            <!-- DEDICATED HIGH-VISIBILITY BRASS SERVICE BELL STATION -->
+            <div id="service-bell-station" class="mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 border-2 border-yellow-400/70 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-4 relative overflow-hidden">
+                <!-- Background Ambient Glow -->
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-yellow-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Left: Big 3D Brass Bell Visual & Description -->
+                <div class="flex items-center gap-4 sm:gap-5 text-center md:text-left">
+                    <!-- Large 3D Brass Service Bell -->
+                    <button onclick="triggerServiceBell()" 
+                            id="service-bell-btn" 
+                            class="service-bell-trigger flex-shrink-0 group focus:outline-none transition-transform hover:scale-110 active:scale-90"
+                            title="Ring the Brass Counter Bell">
+                        <div class="w-16 h-14 sm:w-20 sm:h-16 rounded-t-full bg-gradient-to-b from-amber-200 via-yellow-400 to-amber-600 border-2 border-yellow-200 shadow-[0_8px_25px_rgba(250,204,21,0.6)] relative flex items-center justify-center cursor-pointer">
+                            <!-- Strike Knob on Top -->
+                            <div class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-gradient-to-b from-white to-amber-300 border border-amber-700 absolute -top-2 shadow"></div>
+                            <!-- Engraved Bell Text -->
+                            <span class="font-bebas text-xs sm:text-sm tracking-wider text-amber-950 font-black drop-shadow-sm">JERSEY STAX</span>
+                            <!-- Mahogany Base -->
+                            <div class="absolute -bottom-2 w-[115%] h-3 rounded-md bg-gradient-to-r from-amber-950 via-amber-900 to-amber-950 border border-amber-800 shadow-md"></div>
+                        </div>
+                    </button>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-yellow-400">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>Front Service Counter • Window #1</span>
+                        </div>
+                        <h3 class="font-bebas text-2xl sm:text-3xl text-white tracking-wide mt-0.5">
+                            RING THE SERVICE BELL FOR ASSISTANCE
+                        </h3>
+                        <p class="text-xs text-slate-300 font-medium max-w-lg mt-0.5">
+                            Ready to order or pick up your pre-order? Tap the brass bell to alert the kitchen flat-top team and jump straight to the live menu!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: High-Visibility Bell Ring Action Button -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                    <button onclick="triggerServiceBell()" 
+                            class="service-bell-trigger w-full sm:w-auto py-3.5 px-6 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-yellow-300 hover:to-amber-300 text-slate-950 font-black text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(250,204,21,0.5)] flex items-center justify-center gap-2 transition-transform hover:scale-105 active:scale-95 whitespace-nowrap">
+                        <span class="text-xl animate-bounce">🔔</span>
+                        <span>RING BELL FOR SERVICE</span>
+                    </button>
+                    <a href="#interactive-menu" 
+                       class="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors">
+                        Browse Menu ↓
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bell Toast Notification -->
+            <div id="bell-toast" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 border-2 border-yellow-400 text-yellow-300 px-5 py-3 rounded-2xl shadow-2xl text-xs font-bold transition-all duration-300 max-w-sm flex items-center gap-3">
+                <!-- Toast Content Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- DUAL PRICING QUICK BANNER -->
+    <section class="py-6 bg-slate-900/60 border-y border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-3 rounded-2xl bg-blue-600/20 text-yellow-400 border border-blue-500/30">
+                    <i class="lucide-clock w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-outfit font-black text-white text-base">Two Ways to Enjoy Jersey Stax</h3>
+                    <p class="text-slate-400 text-xs">Prepay for walk-up price or schedule ahead to skip the line!</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs">
+                <div class="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 flex items-center gap-2">
+                    <span class="text-emerald-400 font-bold">✓ Prepay & Walk-Up:</span>
+                    <span>Standard Menu Price</span>
+                </div>
+                <div class="px-4 py-2 rounded-xl bg-amber-400/10 border border-yellow-400/40 text-yellow-300 flex items-center gap-2">
+                    <span class="text-yellow-400 font-black">+ $1.00 Ahead:</span>
+                    <span>Guaranteed Slot & Date/Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE MENU & STAX CUSTOMIZER SECTION -->
+    <section id="interactive-menu" class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-yellow-400 text-xs font-black uppercase tracking-widest mb-2">
+                        <span>★</span> The Official Food Truck Menu <span>★</span>
+                    </div>
+                    <h2 class="font-bebas text-5xl sm:text-6xl text-white tracking-tight">
+                        FRESH FROM THE <span class="text-yellow-400">FLAT-TOP GRILL</span>
+                    </h2>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1 max-w-xl">
+                        Step 1: Choose your Entrée. Step 2: Choose your Style (Stax Style 🔥 with hot seasoned fries stacked inside, Straight Up 🥪, or Low-Carb Veggie Stax 🥗).
+                    </p>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="setMenuCategory('all', this)" 
+                            class="menu-category-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-yellow-400 text-slate-950 border border-yellow-400 shadow">
+                        🔥 All Stax
+                    </button>
+                    <button onclick="setMenuCategory('entrees', this)" 
+                            class="menu-category-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">
+                        🥪 Entrées & Subs
+                    </button>
+                    <button onclick="setMenuCategory('secret', this)" 
+                            class="menu-category-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-amber-300 border border-slate-800 hover:border-amber-400/50 flex items-center gap-1.5">
+                        <span>👑 Secret Oxtail</span>
+                    </button>
+                    <button onclick="setMenuCategory('sides', this)" 
+                            class="menu-category-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">
+                        🍟 Fries & Wings
+                    </button>
+                    <button onclick="setMenuCategory('drinks', this)" 
+                            class="menu-category-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700">
+                        🥤 Pineapple Kool-Aid
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Grid Populated via JS -->
+            <div id="menu-items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Injected by renderMenu() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECRET MENU SPOTLIGHT: FAMOUS OXTAIL CHEESESTEAK -->
+    <section id="secret-menu" class="py-16 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-y border-amber-500/20 relative overflow-hidden">
+        <div class="absolute -right-20 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-r from-slate-900 to-blue-950/80 border-2 border-yellow-400/50 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Photo Left -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative rounded-2xl overflow-hidden border-2 border-yellow-400 shadow-2xl h-80 bg-slate-950">
+                            <img src="assets/images/oxtail-cheesesteak-stax.jpg" alt="Famous Oxtail Cheesesteak Stax" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                 onerror="this.src='assets/images/truck-exterior.jpg'"/>
+                            <div class="absolute top-3 left-3 bg-red-600 text-white font-black text-xs px-3 py-1 rounded-full shadow-lg animate-pulse">
+                                🔥 HIGH DEMAND • LIMITED BATCH
+                            </div>
+                            <div class="absolute bottom-3 left-3 bg-black/85 text-yellow-400 font-bebas text-3xl px-3 py-0.5 rounded-lg border border-yellow-400/50">
+                                $18.99
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Right -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-yellow-400 text-black px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider">
+                            <span>👑</span> Secret Food Truck Special
+                        </div>
+                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-tight leading-none">
+                            THE FAMOUS <span class="text-yellow-400">OXTAIL CHEESESTEAK</span>
+                        </h3>
+                        <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Simmered low and slow for 8 hours with authentic Jamaican pimento spices, shredded tender beef, melted provolone and American cheese, caramelized onions, and loaded with fresh seasoned fries stacked right inside!
+                        </div>
+
+                        <!-- Live Scarcity Indicator -->
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Today's Griddle Allocation</div>
+                                <div class="text-sm font-black text-yellow-400 flex items-center gap-2 mt-0.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                                    <span>Only 6 Oxtail Cheesesteaks Left Today!</span>
+                                </div>
+                            </div>
+                            <button onclick="quickAddToCart('famous-oxtail-cheesesteak')"
+                                    class="py-2.5 px-5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 transition-transform active:scale-95">
+                                <span>Grab One Now</span>
+                                <i class="lucide-sparkles w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECOND LUXURY SPECIAL: RIGHTEOUS OXTAIL RASTA PASTA -->
+                <div class="mt-8 pt-8 border-t border-amber-500/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 relative order-1 lg:order-2">
+                        <div class="relative rounded-2xl overflow-hidden border-2 border-emerald-400 shadow-2xl h-80 bg-slate-950">
+                            <img src="assets/images/oxtail-rasta-pasta-plate.jpg" alt="Righteous Oxtail Rasta Pasta" 
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                 onerror="this.src='assets/images/oxtail-pasta-foil.jpg'"/>
+                            <div class="absolute top-3 left-3 bg-gradient-to-r from-red-600 via-yellow-500 to-green-600 text-black font-black text-xs px-3 py-1 rounded-full shadow-lg">
+                                🇯🇲 CARIBBEAN LUXURY PLATTER
+                            </div>
+                            <div class="absolute bottom-3 left-3 bg-black/85 text-yellow-400 font-bebas text-3xl px-3 py-0.5 rounded-lg border border-yellow-400/50">
+                                $22.99
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-4 order-2 lg:order-1">
+                        <div class="inline-flex items-center gap-2 bg-emerald-500 text-black px-3 py-0.5 rounded-full text-xs font-black uppercase tracking-wider">
+                            <span>🍝</span> Chef's Catering Feature
+                        </div>
+                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-tight leading-none">
+                            RIGHTEOUS <span class="text-emerald-400">OXTAIL RASTA PASTA</span>
+                        </h3>
+                        <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            A legendary catering creation now available at the truck! Rich, creamy jerk Alfredo penne pasta with sweet bell peppers and scallions, topped with a generous portion of 8-hour braised tender Jamaican oxtails and grated parmesan.
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs text-slate-400 font-bold uppercase tracking-wider">Chef's Daily Kettle</div>
+                                <div class="text-sm font-black text-emerald-400 flex items-center gap-2 mt-0.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                    <span>Simmered Fresh • Limited 4 Platters Daily</span>
+                                </div>
+                            </div>
+                            <button onclick="quickAddToCart('oxtail-rasta-pasta')"
+                                    class="py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 transition-transform active:scale-95">
+                                <span>Order Rasta Pasta</span>
+                                <i class="lucide-sparkles w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE GPS FOOD TRUCK TRACKER -->
+    <section id="truck-tracker" class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 text-yellow-400 text-xs font-black uppercase tracking-widest mb-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Truck Radar
+                </div>
+                <h2 class="font-bebas text-5xl sm:text-6xl text-white tracking-tight">
+                    WHERE IS <span class="text-yellow-400">JERSEY STAX</span> TODAY?
+                </h2>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto mt-1">
+                    Track our live coordinates, operating hours, and upcoming Piedmont Triad stops in real-time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Interactive Leaflet Map Container -->
+                <div class="lg:col-span-8 bg-slate-900 rounded-3xl p-3 border-2 border-slate-800 blue-glow-box overflow-hidden">
+                    <div id="truck-live-map" class="w-full h-[420px] rounded-2xl z-10"></div>
+                </div>
+
+                <!-- Schedule & Next Stops -->
+                <div class="lg:col-span-4 flex flex-col justify-between space-y-4">
+                    <!-- Current Stop Card -->
+                    <div class="p-5 bg-gradient-to-tr from-blue-950 to-slate-900 rounded-2xl border-2 border-yellow-400/60 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider">
+                                Current Location
+                            </span>
+                            <span class="text-xs text-yellow-400 font-bold">Open Until 8:30 PM</span>
+                        </div>
+                        <h4 class="font-outfit font-black text-xl text-white">Downtown Innovation Quarter</h4>
+                        <div class="text-xs text-slate-300 mt-1 flex items-center gap-1.5">
+                            <i class="lucide-map-pin w-3.5 h-3.5 text-yellow-400 shrink-0"></i>
+                            <span>401 E 4th St, Winston-Salem, NC 27101</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-2 bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                            Parked adjacent to Bailey Park. Look for the royal blue trailer with yellow crown!
+                        </p>
+                        <a href="https://maps.google.com/?q=401+E+4th+St+Winston-Salem+NC" target="_blank"
+                           class="mt-4 w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md">
+                            <span>Get GPS Directions</span>
+                            <i class="lucide-navigation w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+
+                    <!-- Upcoming Stop Itinerary -->
+                    <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-3">
+                        <h5 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+                            <span>Upcoming Schedule</span>
+                            <i class="lucide-calendar w-4 h-4 text-yellow-400"></i>
+                        </h5>
+
+                        <div class="space-y-2 text-xs">
+                            <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-white">Saturday: Greensboro Brew Hub</div>
+                                    <div class="text-[11px] text-slate-400">600 S Elm St • 12PM - 9PM</div>
+                                </div>
+                                <span class="text-[10px] font-bold text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded">Sat</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 flex justify-between items-center">
+                                <div>
+                                    <div class="font-bold text-white">Sunday: Righteous Eatz Pop-Up</div>
+                                    <div class="text-[11px] text-slate-400">Peters Creek Pkwy • 1PM - 7PM</div>
+                                </div>
+                                <span class="text-[10px] font-bold text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded">Sun</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PINEAPPLE KOOL-AID MIX LAB -->
+    <section id="koolaid-lab" class="py-16 bg-slate-950 border-t border-slate-800 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-tr from-blue-950 via-slate-900 to-slate-950 p-8 sm:p-12 rounded-3xl border border-blue-500/30 shadow-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <!-- Left: Interactive Drink Visualizer -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center">
+                        <div class="koolaid-cup relative">
+                            <!-- Liquid -->
+                            <div id="koolaid-liquid-fill" class="koolaid-liquid liquid-swirl"></div>
+                            <!-- Floating Ice -->
+                            <div class="ice-cube top-6 left-4"></div>
+                            <div class="ice-cube top-10 right-5" style="animation-delay: 1.2s"></div>
+                            <div class="ice-cube top-20 left-10" style="animation-delay: 0.6s"></div>
+                        </div>
+                        <div class="mt-4 text-center">
+                            <div id="koolaid-flavor-title" class="font-outfit font-black text-xl text-white">
+                                Jersey Sunset Tie-Dye Swirl
+                            </div>
+                            <div id="koolaid-flavor-price" class="text-yellow-400 font-bebas text-2xl">
+                                $4.50
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Mixer Controls -->
+                    <div class="md:col-span-7 space-y-4">
+                        <span class="px-2.5 py-0.5 rounded bg-blue-600/30 text-blue-400 text-xs font-bold uppercase tracking-wider">
+                            Interactive Drink Lab
+                        </span>
+                        <h3 class="font-bebas text-4xl sm:text-5xl text-white tracking-tight">
+                            SIGNATURE <span class="text-yellow-400">PINEAPPLE KOOL-AID</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            No food truck meal is complete without our ice-cold, fresh pineapple infused Kool-Aid. Choose your signature flavor or blend them into our famous tie-dye swirl!
+                        </p>
+
+                        <!-- Flavor Selector Pills -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <button onclick="setKoolAidFlavor('swirl')"
+                                    class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-yellow-400 text-left transition-all">
+                                <div class="text-xs font-bold text-white">🌅 Sunset Swirl</div>
+                                <div class="text-[10px] text-slate-400">Half Blue + Half Red</div>
+                            </button>
+                            <button onclick="setKoolAidFlavor('blueberry')"
+                                    class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-blue-400 text-left transition-all">
+                                <div class="text-xs font-bold text-sky-400">🫐 Blueberry Lemonade</div>
+                                <div class="text-[10px] text-slate-400">Electric Blue Pineapple</div>
+                            </button>
+                            <button onclick="setKoolAidFlavor('tropical')"
+                                    class="p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-red-400 text-left transition-all">
+                                <div class="text-xs font-bold text-rose-400">🍍 Tropical Punch</div>
+                                <div class="text-[10px] text-slate-400">Ruby Red Passion</div>
+                            </button>
+                        </div>
+
+                        <button onclick="addMixLabToCart()"
+                                class="mt-4 w-full sm:w-auto py-3 px-8 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+                            <span>Add Mixed Drink to Bag</span>
+                            <i class="lucide-plus w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CROWDSOURCE: VOTE OUR NEXT STOP -->
+    <section class="py-16 bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-xs font-black uppercase text-yellow-400 tracking-wider">Crowdsource the Truck</span>
+                <h3 class="font-bebas text-4xl sm:text-5xl text-white">VOTE WHERE WE PARK NEXT</h3>
+                <p class="text-slate-400 text-xs mt-1">When any spot hits 50 votes, we schedule a pop-up visit!</p>
+            </div>
+
+            <!-- Candidate list populated via JS -->
+            <div id="voting-candidates-list" class="space-y-3">
+                <!-- Injected by initVotingSection() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CATERING CALCULATOR (RIGHTEOUS EATZ CATERING, LLC) -->
+    <section id="catering" class="py-16 bg-slate-950 border-t border-slate-800 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-blue-950/70 to-slate-900 border-2 border-slate-800 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-black uppercase text-yellow-400 tracking-wider bg-yellow-400/10 px-2.5 py-1 rounded">
+                            Righteous Eatz Catering, LLC
+                        </span>
+                        <h3 class="font-bebas text-4xl sm:text-6xl text-white tracking-tight">
+                            BOOK THE TRUCK FOR <span class="text-yellow-400">YOUR NEXT EVENT</span>
+                        </h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            Weddings, corporate lunches, sports tournaments, neighborhood block parties, and late-night food truck takeovers. We bring the full commercial flat-top experience straight to your venue!
+                        </p>
+
+                        <div class="pt-2 text-xs space-y-2 text-slate-300">
+                            <div class="flex items-center gap-2">
+                                <i class="lucide-check-circle-2 w-4 h-4 text-emerald-400"></i>
+                                <span>Freshly cooked on-site out of our royal blue mobile kitchen</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="lucide-check-circle-2 w-4 h-4 text-emerald-400"></i>
+                                <span>Includes Chopped Cheeses, Stax Fries, Wings & Signature Kool-Aid</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="lucide-check-circle-2 w-4 h-4 text-emerald-400"></i>
+                                <span>Direct line to Chef & Management: <strong>336-712-7945</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Official Street Graffiti Mural Decal Showcase -->
+                        <div class="pt-3 flex items-center gap-3.5 bg-slate-950/70 p-3 rounded-2xl border border-blue-500/30">
+                            <div class="w-20 sm:w-24 aspect-square rounded-xl overflow-hidden border-2 border-yellow-400 shadow-lg flex-shrink-0 bg-black">
+                                <img src="assets/images/jersey-stax-official-logo.jpg" 
+                                     alt="Jersey Stax Official Street Mural Decal" 
+                                     class="w-full h-full aspect-square object-contain">
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-mono uppercase tracking-wider text-yellow-400 font-bold">Official Street Mural Decal</div>
+                                <div class="text-xs text-white font-bold">100% Authentic Graffiti Art</div>
+                                <div class="text-[11px] text-slate-400">Mounted on our royal blue mobile kitchen trailer in Winston-Salem, NC.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Card -->
+                    <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                            <h4 class="font-outfit font-black text-white text-base">Instant Event Estimator</h4>
+                            <span id="catering-guest-count" class="text-yellow-400 font-bold text-sm">75 Guests</span>
+                        </div>
+
+                        <!-- Slider -->
+                        <div>
+                            <label class="block text-xs text-slate-400 font-bold mb-2">Number of Guests</label>
+                            <input type="range" id="catering-guest-slider" min="25" max="350" value="75" step="5"
+                                   class="w-full accent-yellow-400 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-500 font-bold mt-1">
+                                <span>25 Guests</span>
+                                <span>150 Guests</span>
+                                <span>350+ Guests</span>
+                            </div>
+                        </div>
+
+                        <!-- Package selection -->
+                        <div>
+                            <label class="block text-xs text-slate-400 font-bold mb-1">Catering Tier</label>
+                            <select id="catering-package-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-white focus:border-yellow-400">
+                                <option value="standard">The Classic Stax Package ($16.50/person)</option>
+                                <option value="deluxe">The Big Block Party (+ Wings & Drinks) ($21.00/person)</option>
+                                <option value="king">The Royal Feast (+ Oxtail & Lamb Chops) ($28.00/person)</option>
+                            </select>
+                        </div>
+
+                        <!-- Total estimate box -->
+                        <div class="p-4 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-bold uppercase">Estimated Investment</div>
+                                <div class="text-[10px] text-slate-500">Includes trailer setup & service staff</div>
+                            </div>
+                            <div id="catering-est-total" class="font-bebas text-3xl text-yellow-400">
+                                $1,237.50
+                            </div>
+                        </div>
+
+                        <button onclick="submitCateringInquiry(event)"
+                                class="w-full py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2">
+                            <span>Request Booking Date</span>
+                            <i class="lucide-send w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-slate-800 py-12 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Brand Info -->
+            <div class="md:col-span-2 space-y-3">
+                <div class="flex items-center gap-3">
+                    <img src="assets/images/jersey-stax-avatar.jpg" alt="Jersey Stax Logo" class="w-10 h-10 rounded-xl object-cover border border-yellow-400/40">
+                    <div>
+                        <span class="font-bebas text-3xl tracking-wide text-white">JERSEY <span class="text-yellow-400">STAX</span></span>
+                        <div class="text-[10px] text-slate-400 uppercase font-bold -mt-1">By Righteous Eatz Catering, LLC</div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
+                    Bringing authentic New Jersey street food culture, chopped cheese craftsmanship, stacked seasoned fries, and slow-braised southern flavor to North Carolina.
+                </p>
+                <div class="space-y-1.5 text-slate-300 font-bold text-xs">
+                    <div class="flex items-center gap-2">
+                        <i class="lucide-phone w-4 h-4 text-yellow-400"></i>
+                        <a href="tel:336-712-7945" class="hover:underline">336-712-7945</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="lucide-mail w-4 h-4 text-yellow-400"></i>
+                        <a href="mailto:tribalfoods12@gmail.com" class="hover:underline">tribalfoods12@gmail.com</a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="lucide-globe w-4 h-4 text-yellow-400"></i>
+                        <a href="https://www.RighteousEatz.com" target="_blank" class="hover:underline">www.RighteousEatz.com</a>
+                    </div>
+                    <div class="flex items-center gap-2 text-yellow-400 pt-1">
+                        <span class="text-[11px] font-black uppercase tracking-wider">Follow Us:</span>
+                        <span class="text-white bg-slate-900 px-2 py-0.5 rounded text-[10px]">@JERSEYSTAX (IG • FB • TikTok)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="space-y-2">
+                <h5 class="text-white font-bold uppercase text-xs tracking-wider">Quick Navigation</h5>
+                <ul class="space-y-1 text-xs">
+                    <li><a href="#food-truck-front" class="hover:text-yellow-400">The Food Truck Window</a></li>
+                    <li><a href="#interactive-menu" class="hover:text-yellow-400">Interactive Menu</a></li>
+                    <li><a href="#truck-tracker" class="hover:text-yellow-400">Live GPS Tracker</a></li>
+                    <li><a href="#secret-menu" class="hover:text-yellow-400">Secret Oxtail Drop</a></li>
+                    <li><a href="#catering" class="hover:text-yellow-400">Catering Inquiries</a></li>
+                </ul>
+            </div>
+
+            <!-- Staff / Owner Access -->
+            <div class="space-y-3">
+                <h5 class="text-white font-bold uppercase text-xs tracking-wider">Truck Operator</h5>
+                <p class="text-[11px] text-slate-500">
+                    Kitchen crew & owner command center with audio order chime and ticket printing.
+                </p>
+                <button onclick="toggleOwnerModal()" 
+                        class="py-2 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-400 border border-slate-800 text-xs font-bold flex items-center gap-2">
+                    <i class="lucide-shield w-4 h-4"></i>
+                    <span>Owner Command Bar</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-6 border-t border-slate-900 text-center text-[11px] text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 Jersey Stax & Righteous Eatz Catering, LLC. All rights reserved.</span>
+            <span>Jersey Built Different ★ Fresh. Made to Order. Loaded with Flavor.</span>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODALS & FLOATING DRAWERS
+         ========================================================================== -->
+
+    <!-- CUSTOMIZER & STAX BUILDER MODAL -->
+    <!-- CUSTOMIZER & STAX BUILDER MODAL -->
+    <div id="customizer-modal" 
+         onclick="if(event.target === this) closeCustomizerModal()" 
+         class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-slate-950 border-2 border-yellow-400/60 rounded-3xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl relative max-h-[94vh] overflow-y-auto">
+            <!-- Modal Top Bar with Dedicated Back Button & Close X -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800 sticky top-0 bg-slate-950/95 backdrop-blur-md z-20 -mt-2 pt-1">
+                <button onclick="closeCustomizerModal()" 
+                        class="flex items-center gap-2 py-1.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-400 hover:text-yellow-300 font-bold text-xs uppercase tracking-wider transition-colors border border-slate-700 shadow-md">
+                    <span class="text-base font-black">←</span>
+                    <span>Back to Menu</span>
+                </button>
+                <div class="text-[11px] font-mono text-slate-400 uppercase tracking-widest hidden sm:block">
+                    Jersey Stax Customizer
+                </div>
+                <button onclick="closeCustomizerModal()" 
+                        class="w-9 h-9 rounded-full bg-slate-900 hover:bg-red-600/90 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-700 font-black text-sm shadow-md"
+                        title="Close (Esc)">
+                    ✕
+                </button>
+            </div>
+            <div id="customizer-modal-body">
+                <!-- Injected via openCustomizerModal() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CART & DUAL-PRICING CHECKOUT MODAL -->
+    <div id="cart-modal" 
+         onclick="if(event.target === this) closeCartModal()" 
+         class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-slate-950 border-2 border-yellow-400 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[92vh] flex flex-col justify-between">
+            <div>
+                <!-- Header with Back & Close -->
+                <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                    <button onclick="closeCartModal()" 
+                            class="flex items-center gap-1.5 py-1 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-yellow-400 text-xs font-bold transition-colors border border-slate-800">
+                        <span>← Back</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <i class="lucide-shopping-bag w-5 h-5 text-yellow-400"></i>
+                        <h3 class="font-bebas text-2xl text-white tracking-wide">YOUR STAX BAG</h3>
+                    </div>
+                    <button onclick="closeCartModal()" 
+                            class="w-8 h-8 rounded-full bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-slate-800 font-black text-xs"
+                            title="Close (Esc)">
+                        ✕
+                    </button>
+                </div>
+
+                <!-- DUAL PRICING PICKER -->
+                <div class="my-4">
+                    <label class="block text-xs font-black text-yellow-400 uppercase tracking-wider mb-2">
+                        Select Order Mode
+                    </label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Option A: Prepay & Walk-Up -->
+                        <div id="pricing-card-walkup" onclick="setPricingMode('walkup')"
+                             class="pricing-card selected p-3 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-white">Prepay & Walk-Up</span>
+                                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950 px-1.5 py-0.5 rounded">Standard</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">Get in-person menu price. Pick up as soon as called.</p>
+                        </div>
+
+                        <!-- Option B: Order Ahead & Schedule -->
+                        <div id="pricing-card-schedule" onclick="setPricingMode('schedule')"
+                             class="pricing-card p-3 rounded-xl">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-yellow-400">Order Ahead</span>
+                                <span class="text-[10px] font-black text-black bg-yellow-400 px-1.5 py-0.5 rounded">+$1.00</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">Set date & time. Express lane pickup guarantee!</p>
+                        </div>
+                    </div>
+
+                    <!-- Date & Time Slot (Revealed if 'schedule') -->
+                    <div id="schedule-details-box" class="hidden mt-3 p-3 bg-slate-900 rounded-xl border border-yellow-400/40 space-y-2">
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-1">Pick-Up Date</label>
+                                <input type="date" id="schedule-date" class="w-full bg-slate-950 border border-slate-800 rounded p-1.5 text-xs text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 mb-1">Guaranteed Time Slot</label>
+                                <select id="schedule-time" class="w-full bg-slate-950 border border-slate-800 rounded p-1.5 text-xs text-white">
+                                    <option value="11:45 AM">11:45 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="12:15 PM">12:15 PM</option>
+                                    <option value="12:30 PM">12:30 PM</option>
+                                    <option value="12:45 PM">12:45 PM</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="1:30 PM">1:30 PM</option>
+                                    <option value="2:00 PM">2:00 PM</option>
+                                    <option value="5:30 PM">5:30 PM (Dinner)</option>
+                                    <option value="6:00 PM">6:00 PM (Dinner)</option>
+                                    <option value="6:30 PM">6:30 PM (Dinner)</option>
+                                    <option value="7:00 PM">7:00 PM (Dinner)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-[10px] text-amber-300 font-semibold text-center">
+                            ⭐ Owner notified of your exact scheduled pick-up griddle slot!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bag Items Scroll Area -->
+                <div id="cart-items-list" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+                    <!-- Injected by updateCartUI() -->
+                </div>
+            </div>
+
+            <!-- Customer Details & Totals -->
+            <div class="pt-4 border-t border-slate-800 space-y-3 mt-4">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <input type="text" id="customer-name" placeholder="Your Name" value="Kendrick N."
+                           class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:border-yellow-400">
+                    <input type="tel" id="customer-phone" placeholder="Cell (for pickup SMS)" value="(336) 712-7945"
+                           class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs text-white focus:border-yellow-400">
+                </div>
+
+                <!-- Pricing Calculation Rows -->
+                <div class="space-y-1 text-xs text-slate-300">
+                    <div class="flex justify-between">
+                        <span>Items Subtotal</span>
+                        <span id="calc-subtotal" class="font-bold text-white">$0.00</span>
+                    </div>
+                    <div id="calc-fee-row" class="hidden flex justify-between text-yellow-400 font-bold">
+                        <span>Scheduled Pick-up Convenience Fee</span>
+                        <span id="calc-fee">+$1.00</span>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400">
+                        <span>NC Prepared Food Tax (6.75%)</span>
+                        <span id="calc-tax">$0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center text-sm font-black text-white pt-2 border-t border-slate-800">
+                        <span>TOTAL</span>
+                        <span id="calc-total" class="text-xl text-yellow-400 font-bebas">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button onclick="submitFinalOrder(event)"
+                        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95">
+                    <i class="lucide-check-circle w-5 h-5"></i>
+                    <span>Place Order & Notify Food Truck</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIGITAL RECEIPT & LIVE TRACKER MODAL -->
+    <div id="receipt-modal" 
+         onclick="if(event.target === this) closeReceiptModal()" 
+         class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-md w-full relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeReceiptModal()" class="absolute -top-12 right-0 text-white hover:text-yellow-400 p-2 text-sm font-bold flex items-center gap-1">
+                <span>Close</span>
+                <i class="lucide-x w-5 h-5"></i>
+            </button>
+            <div id="receipt-modal-body">
+                <!-- Injected via showOrderReceiptModal() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- OWNER PIN SECURITY MODAL -->
+    <div id="owner-pin-modal" 
+         onclick="if(event.target === this) closeOwnerPinModal()" 
+         class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-950 border-2 border-yellow-400 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl relative">
+            <button onclick="closeOwnerPinModal()" class="absolute top-3 right-3 text-slate-400 hover:text-white p-1">
+                <i class="lucide-x w-5 h-5"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-yellow-400/10 border border-yellow-400/40 text-yellow-400 mx-auto flex items-center justify-center mb-3">
+                <i class="lucide-lock w-6 h-6"></i>
+            </div>
+            <h3 class="font-bebas text-2xl text-white tracking-wide">OWNER ACCESS REQUIRED</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-4">Enter your 4-digit PIN to access business data & kitchen controls.</p>
+            
+            <input type="password" id="owner-pin-input" maxlength="4" placeholder="••••" autocomplete="off"
+                   class="w-36 mx-auto text-center font-mono text-2xl tracking-widest bg-slate-900 border-2 border-slate-700 rounded-xl p-2 text-yellow-400 focus:border-yellow-400 focus:outline-none mb-3">
+            <div id="pin-error-msg" class="hidden text-xs text-red-400 font-bold mb-3">Invalid PIN. Try again.</div>
+
+            <div class="flex gap-2">
+                <button onclick="verifyOwnerPin()" 
+                        class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow">
+                    Unlock Portal
+                </button>
+            </div>
+            <div class="text-[10px] text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+                <i class="lucide-shield-check w-3.5 h-3.5 text-yellow-400"></i>
+                <span>Authorized Kitchen & Truck Personnel Only</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- OWNER COMMAND CENTER & BUSINESS ANALYTICS DATA CENTER MODAL -->
+    <div id="owner-modal" 
+         onclick="if(event.target === this) toggleOwnerModal()" 
+         class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-slate-950 border-2 border-yellow-400/80 rounded-3xl max-w-6xl w-full p-4 sm:p-7 shadow-2xl relative max-h-[94vh] flex flex-col justify-between overflow-hidden">
+            
+            <!-- Modal Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 to-yellow-400 p-0.5 shadow flex items-center justify-center">
+                        <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center text-lg">
+                            📊
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-bebas text-2xl sm:text-3xl text-white tracking-wide">
+                                JERSEY STAX <span class="text-yellow-400">COMMAND & DATA CENTER</span>
+                            </h3>
+                            <span class="hidden md:inline px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-black uppercase border border-emerald-500/40">
+                                Live Data Connected
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 font-bold">Righteous Eatz Catering, LLC • Mobile Food Truck Intelligence</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="lockOwnerPortal()" title="Lock Portal" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-xs flex items-center gap-1">
+                        <i class="lucide-lock w-4 h-4"></i>
+                        <span class="hidden sm:inline">Lock</span>
+                    </button>
+                    <button onclick="toggleOwnerModal()" class="text-slate-400 hover:text-white p-2">
+                        <i class="lucide-x w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB NAVIGATION BAR -->
+            <div class="flex items-center gap-2 border-b border-slate-800/80 pt-3 pb-2 overflow-x-auto whitespace-nowrap">
+                <button id="owner-tab-analytics-btn" onclick="switchOwnerTab('analytics')" 
+                        class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-yellow-400 text-slate-950 flex items-center gap-2 shadow">
+                    <i class="lucide-bar-chart-3 w-4 h-4"></i>
+                    <span>Business Analytics & KPIs</span>
+                </button>
+                <button id="owner-tab-queue-btn" onclick="switchOwnerTab('queue')" 
+                        class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-2">
+                    <i class="lucide-utensils-crossed w-4 h-4"></i>
+                    <span>Live Kitchen Queue</span>
+                    <span id="owner-queue-count" class="px-1.5 py-0.2 rounded-full bg-blue-600 text-white text-[10px]">2</span>
+                </button>
+                <button id="owner-tab-ops-btn" onclick="switchOwnerTab('ops')" 
+                        class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all bg-slate-900 text-slate-300 hover:text-white border border-slate-800 flex items-center gap-2">
+                    <i class="lucide-settings-2 w-4 h-4"></i>
+                    <span>Truck Operations & Stock</span>
+                </button>
+            </div>
+
+            <!-- TAB CONTENT SCROLLABLE BODY -->
+            <div class="my-4 overflow-y-auto pr-1 flex-1 space-y-6">
+
+                <!-- ========================================== -->
+                <!-- TAB 1: BUSINESS ANALYTICS & DATA CENTER    -->
+                <!-- ========================================== -->
+                <div id="owner-tab-analytics" class="space-y-6">
+                    <!-- Controls Bar: Time Filter & CSV Export -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-slate-900/60 rounded-2xl border border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-400 uppercase">Range:</span>
+                            <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs">
+                                <button onclick="setAnalyticsRange('today', this)" class="analytics-range-btn px-3 py-1 rounded-lg font-bold bg-yellow-400 text-slate-950">
+                                    Today (Live)
+                                </button>
+                                <button onclick="setAnalyticsRange('week', this)" class="analytics-range-btn px-3 py-1 rounded-lg font-bold text-slate-400 hover:text-white">
+                                    Last 7 Days
+                                </button>
+                                <button onclick="setAnalyticsRange('month', this)" class="analytics-range-btn px-3 py-1 rounded-lg font-bold text-slate-400 hover:text-white">
+                                    Month-to-Date
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 1-Click Export CSV -->
+                        <button onclick="exportSalesCSV()"
+                                class="py-2 px-4 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs uppercase tracking-wider shadow flex items-center justify-center gap-2 transition-transform active:scale-95">
+                            <i class="lucide-download w-4 h-4"></i>
+                            <span>Export Accounting CSV</span>
+                        </button>
+                    </div>
+
+                    <!-- 5 METRIC KPI CARDS -->
+                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                        <!-- KPI 1: Gross Sales -->
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
+                                <span>Gross Revenue</span>
+                                <i class="lucide-dollar-sign w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <div id="kpi-gross-revenue" class="font-bebas text-3xl text-white mt-1">
+                                $1,842.50
+                            </div>
+                            <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1 mt-1">
+                                <span>↑ +18.4%</span> vs prior week
+                            </div>
+                        </div>
+
+                        <!-- KPI 2: Total Orders & AOV -->
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
+                                <span>Orders / AOV</span>
+                                <i class="lucide-shopping-cart w-4 h-4 text-yellow-400"></i>
+                            </div>
+                            <div id="kpi-orders-count" class="font-bebas text-3xl text-white mt-1">
+                                68 <span class="text-sm font-sans text-slate-400 font-bold">/ $27.09</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-semibold mt-1">
+                                Average Ticket Size
+                            </div>
+                        </div>
+
+                        <!-- KPI 3: Scheduled Order Ahead (+$1 Fee) -->
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-yellow-400/30 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-amber-950/30">
+                            <div class="flex items-center justify-between text-yellow-400 text-[11px] font-bold uppercase">
+                                <span>Ahead Fee Revenue</span>
+                                <i class="lucide-calendar-clock w-4 h-4 text-yellow-400"></i>
+                            </div>
+                            <div id="kpi-ahead-fee-rev" class="font-bebas text-3xl text-yellow-400 mt-1">
+                                $29.00
+                            </div>
+                            <div class="text-[10px] text-yellow-300 font-semibold mt-1">
+                                42.6% express slot adoption
+                            </div>
+                        </div>
+
+                        <!-- KPI 4: Peak Rush Indicator -->
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
+                                <span>Peak Rush Window</span>
+                                <i class="lucide-flame w-4 h-4 text-red-400"></i>
+                            </div>
+                            <div class="font-outfit font-black text-lg text-white mt-1 leading-snug">
+                                12:15 - 1:45 PM
+                            </div>
+                            <div class="text-[10px] text-red-400 font-semibold mt-1">
+                                Secondary: 6:00 - 7:30 PM
+                            </div>
+                        </div>
+
+                        <!-- KPI 5: Repeat Customer Loyalty -->
+                        <div class="p-4 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col justify-between col-span-2 lg:col-span-1">
+                            <div class="flex items-center justify-between text-slate-400 text-[11px] font-bold uppercase">
+                                <span>Repeat Rate</span>
+                                <i class="lucide-repeat w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <div id="kpi-repeat-rate" class="font-bebas text-3xl text-white mt-1">
+                                64.7%
+                            </div>
+                            <div class="text-[10px] text-blue-400 font-semibold mt-1">
+                                44 returning foodies
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CHARTS ROW: BUSINESS BY THE HOUR & MENU STYLES -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Chart 1: Business By The Hour Bar Chart -->
+                        <div class="lg:col-span-8 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h4 class="font-outfit font-bold text-white text-sm">Business by the Hour (Sales & Volume)</h4>
+                                    <div class="text-[11px] text-slate-400">Tracks hourly revenue spikes from 11:00 AM to 9:00 PM</div>
+                                </div>
+                                <span class="text-xs px-2.5 py-0.5 rounded bg-yellow-400/20 text-yellow-400 font-bold border border-yellow-400/30">
+                                    Lunch & Dinner Spikes
+                                </span>
+                            </div>
+                            <div class="h-64 relative">
+                                <canvas id="chart-hourly-rush"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Style Customization Doughnut -->
+                        <div class="lg:col-span-4 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-outfit font-bold text-white text-sm">Style Customization Breakdown</h4>
+                                <div class="text-[11px] text-slate-400 mb-2">How customers take their chopped cheese</div>
+                            </div>
+                            <div class="h-52 relative flex items-center justify-center">
+                                <canvas id="chart-style-doughnut"></canvas>
+                            </div>
+                            <div class="text-[10px] text-center text-slate-400 mt-2">
+                                <strong class="text-yellow-400">Stax Style (Fries Inside)</strong> is your #1 signature choice!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BEST SELLERS LEADERBOARD & VENUE PROFITABILITY -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Best Sellers Leaderboard -->
+                        <div class="lg:col-span-7 bg-slate-900 p-5 rounded-2xl border border-slate-800">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-outfit font-bold text-white text-sm flex items-center gap-1.5">
+                                    <i class="lucide-trophy w-4 h-4 text-yellow-400"></i>
+                                    <span>Top Selling Menu Items (Velocity Leaderboard)</span>
+                                </h4>
+                                <span class="text-[11px] text-slate-400">Ranked by revenue</span>
+                            </div>
+                            <div id="bestsellers-table-container" class="space-y-2.5">
+                                <!-- Populated dynamically by renderAnalyticsDashboard() -->
+                            </div>
+                        </div>
+
+                        <!-- Location & Stop Profitability -->
+                        <div class="lg:col-span-5 bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-outfit font-bold text-white text-sm flex items-center gap-1.5">
+                                        <i class="lucide-map-pin w-4 h-4 text-blue-400"></i>
+                                        <span>Stop & Venue Profitability</span>
+                                    </h4>
+                                    <span class="text-[10px] text-slate-400 font-mono">$/Truck Hour</span>
+                                </div>
+                                <div id="location-profit-container" class="space-y-3">
+                                    <!-- Populated dynamically by renderAnalyticsDashboard() -->
+                                </div>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-slate-400">
+                                💡 <strong>Pro Tip:</strong> Downtown Innovation Quarter generates your highest hourly margin during weekday lunch hours.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRIDDLE PREP & INVENTORY PREDICTOR (DAILY KITCHEN SHEET) -->
+                    <div class="bg-gradient-to-r from-slate-900 to-blue-950/60 p-6 rounded-2xl border border-yellow-400/40">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 text-yellow-400 text-xs font-black uppercase tracking-wider">
+                                    <i class="lucide-chef-hat w-4 h-4"></i>
+                                    <span>Griddle Prep & Inventory Predictor (Tomorrow's Kitchen Sheet)</span>
+                                </div>
+                                <div class="text-xs text-slate-400 mt-0.5">Calculated based on today's run-rate & forecasted rush</div>
+                            </div>
+                            <span class="text-xs font-bold bg-slate-950 px-3 py-1 rounded-lg text-emerald-400 border border-slate-800">
+                                Auto-Calculated for 75 Target Orders
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center">
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Ground Beef</div>
+                                <div class="font-bebas text-2xl text-yellow-400 mt-1">35 lbs</div>
+                                <div class="text-[10px] text-slate-500">Flat-top sear ready</div>
+                            </div>
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Crinkle/Straight Fries</div>
+                                <div class="font-bebas text-2xl text-yellow-400 mt-1">12 bags</div>
+                                <div class="text-[10px] text-slate-500">Fryer inventory</div>
+                            </div>
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Hero Sub Rolls</div>
+                                <div class="font-bebas text-2xl text-yellow-400 mt-1">85 count</div>
+                                <div class="text-[10px] text-slate-500">Fresh bakery delivered</div>
+                            </div>
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Blueberry Kool-Aid</div>
+                                <div class="font-bebas text-2xl text-sky-400 mt-1">5 gallons</div>
+                                <div class="text-[10px] text-slate-500">Steeped with pineapple</div>
+                            </div>
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Tropical Kool-Aid</div>
+                                <div class="font-bebas text-2xl text-rose-400 mt-1">5 gallons</div>
+                                <div class="text-[10px] text-slate-500">Steeped with fruit</div>
+                            </div>
+                            <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+                                <div class="text-xs text-slate-400 font-bold">Cheese Slices</div>
+                                <div class="font-bebas text-2xl text-yellow-400 mt-1">140 slices</div>
+                                <div class="text-[10px] text-slate-500">American + Provolone</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 2: LIVE KITCHEN QUEUE & TICKETS        -->
+                <!-- ========================================== -->
+                <div id="owner-tab-queue" class="hidden space-y-4">
+                    <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold text-white uppercase">Live Kitchen Flat-Top Queue</span>
+                        </div>
+                        <button onclick="testKitchenChime()" class="px-3 py-1.5 rounded-lg bg-yellow-400 text-slate-950 font-black text-xs uppercase flex items-center gap-1.5">
+                            <i class="lucide-bell w-3.5 h-3.5"></i>
+                            <span>Test Audio Chime</span>
+                        </button>
+                    </div>
+
+                    <div id="owner-orders-list" class="space-y-3">
+                        <!-- Populated by renderOwnerOrders() -->
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAB 3: TRUCK OPERATIONS & STOCK CONTROLS   -->
+                <!-- ========================================== -->
+                <div id="owner-tab-ops" class="hidden space-y-6">
+                    <!-- Status Switcher -->
+                    <div class="p-5 bg-slate-900 rounded-2xl border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-black uppercase text-white">Truck Operating Status</div>
+                            <div class="text-[11px] text-slate-400">Controls live header indicator and customer preorder gate</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="setTruckStatus('open')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                                🟢 Open & Grillin'
+                            </button>
+                            <button onclick="setTruckStatus('enroute')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold">
+                                🟡 En Route
+                            </button>
+                            <button onclick="setTruckStatus('closed')" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">
+                                🔴 Sold Out / Closed
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Secret Oxtail Inventory Counter -->
+                    <div class="p-5 bg-slate-900 rounded-2xl border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-black uppercase text-white flex items-center gap-1.5">
+                                <span>👑 Daily Oxtail Cheesesteak Allocator</span>
+                            </div>
+                            <div class="text-[11px] text-slate-400">Real-time scarcity badge shown on secret menu</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="adjustOxtailStock(-1)" class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-lg hover:border-yellow-400">-</button>
+                            <span id="owner-oxtail-stock-display" class="font-bebas text-3xl text-yellow-400 w-12 text-center">6</span>
+                            <button onclick="adjustOxtailStock(1)" class="w-9 h-9 rounded-xl bg-slate-950 border border-slate-700 text-white font-bold text-lg hover:border-yellow-400">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Change Owner PIN -->
+                    <div class="p-5 bg-slate-900 rounded-2xl border border-slate-800 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-black uppercase text-white">Security PIN Code</div>
+                            <div class="text-[11px] text-slate-400">Change your 4-digit access code</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="password" id="new-pin-input" maxlength="4" placeholder="New PIN" 
+                                   class="w-24 bg-slate-950 border border-slate-800 rounded-lg p-1.5 text-xs text-center text-white font-mono">
+                            <button onclick="updateOwnerPin()" class="px-3 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold">
+                                Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING BOTTOM QUICK BAR (MOBILE FRIENDLY) -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-md bg-slate-950/95 backdrop-blur-md border-2 border-yellow-400/80 rounded-2xl p-2.5 shadow-2xl flex items-center justify-between gap-2">
+        <a href="#interactive-menu" class="flex-1 py-2 px-3 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-xs text-center uppercase tracking-wider">
+            Menu
+        </a>
+        <button onclick="openCartModal()" class="flex-1 py-2 px-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black text-xs text-center uppercase tracking-wider flex items-center justify-center gap-1.5">
+            <i class="lucide-shopping-bag w-4 h-4"></i>
+            <span>Stax Bag (<span id="floating-cart-count">0</span>)</span>
+        </button>
+        <a href="#truck-tracker" class="py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-400 border border-slate-700 text-xs font-bold flex items-center gap-1">
+            <i class="lucide-map-pin w-4 h-4"></i>
+        </a>
+    </div>
+
+    <!-- Application Scripts -->
+    <script src="js/menu-data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
