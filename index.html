@@ -139,61 +139,67 @@
     </header>
 
     <!-- HERO SECTION: INTERACTIVE 2.5D FOOD TRUCK WINDOW SIMULATOR -->
-    <section id="food-truck-front" class="relative pt-8 pb-16 overflow-hidden">
+    <section id="food-truck-front" class="relative pt-4 sm:pt-8 pb-12 sm:pb-16 overflow-hidden">
         <!-- Ambient lighting -->
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 relative z-10">
             <!-- Headline -->
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 px-3.5 py-1 rounded-full text-yellow-400 text-xs font-black uppercase tracking-widest mb-3">
-                    <span class="text-base">🚚</span> Step Right Up to the Window
+            <div class="text-center mb-4 sm:mb-8">
+                <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 px-3 py-1 rounded-full text-yellow-400 text-[10px] sm:text-xs font-black uppercase tracking-widest mb-2 sm:mb-3">
+                    <span class="text-sm sm:text-base">🚚</span> Step Right Up to the Window
                 </div>
-                <h1 class="font-bebas text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white leading-none">
+                <h1 class="font-bebas text-4xl sm:text-7xl lg:text-8xl tracking-tight text-white leading-none">
                     STEP UP TO <span class="text-yellow-400 drop-shadow-[0_4px_25px_rgba(255,204,0,0.4)]">JERSEY STAX</span>
                 </h1>
-                <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base mt-2 font-medium">
+                <p class="text-slate-300 max-w-2xl mx-auto text-xs sm:text-base mt-1.5 sm:mt-2 font-medium px-2">
                     New Jersey's iconic chopped cheeses, hand-stacked with crispy golden seasoned fries inside, split-griddled jumbo dogs, and slow-simmered fall-off-the-bone oxtails!
                 </p>
             </div>
 
             <!-- REALISTIC ROYAL BLUE FOOD TRUCK TRAILER (PHOTOGRAPHIC REALISM) -->
-            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-blue-500/80 bg-slate-950 group">
+            <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-blue-500/80 bg-slate-950 group">
                 <!-- Top Extruded Aluminum Roof Rail & Clearance Lights -->
-                <div class="truck-aluminum-trim px-4 sm:px-6 py-2 flex items-center justify-between text-slate-800 relative z-20">
+                <div class="truck-aluminum-trim px-3 sm:px-6 py-1.5 sm:py-2 flex items-center justify-between text-slate-800 relative z-20">
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <span class="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
-                        <span class="text-[10px] sm:text-[11px] font-black uppercase tracking-widest font-mono text-slate-800">★ JERSEY STAX MOBILE KITCHEN ★</span>
+                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
+                        <span class="text-[9px] sm:text-[11px] font-black uppercase tracking-widest font-mono text-slate-800">★ JERSEY STAX MOBILE KITCHEN ★</span>
                     </div>
                     <div class="flex items-center gap-3">
                         <span class="text-[9px] sm:text-[10px] font-mono font-bold text-slate-700 hidden sm:inline">DOT 7127945 • BY RIGHTEOUS EATZ CATERING, LLC</span>
-                        <span class="w-3 h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
+                        <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-400 border border-amber-600 shadow-sm animate-pulse" title="Coach Clearance Light"></span>
                     </div>
                 </div>
 
                 <!-- Photorealistic Food Truck Counter Experience with Founders & Real Food -->
-                <div class="relative w-full aspect-[16/9] overflow-hidden bg-slate-950">
+                <div class="relative w-full aspect-[4/3] sm:aspect-[16/9] overflow-hidden bg-slate-950">
                     <img src="assets/images/counter-pov-experience.jpg" 
                          alt="Jersey Stax First-Person Counter POV Experience with Founders" 
                          class="w-full h-full object-cover object-center select-none" />
 
-                    <!-- Top Left Service Window Open & Welcome Banner Overlay -->
-                    <div class="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex flex-col gap-2 max-w-xs sm:max-w-sm">
+                    <!-- Compact Mobile OPEN Badge (Only tiny pill on mobile so photo stays 100% clear) -->
+                    <div class="absolute top-2 left-2 sm:hidden z-20 inline-flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-sm border border-emerald-400/70 px-2 py-0.5 rounded-lg shadow">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span class="font-bebas text-xs tracking-wider text-emerald-400">OPEN</span>
+                    </div>
+
+                    <!-- Top Left Service Window Open & Welcome Banner Overlay (Desktop/Tablet) -->
+                    <div class="hidden sm:flex absolute top-4 left-4 z-20 flex-col gap-2 max-w-sm">
                         <div class="inline-flex items-center gap-2 bg-slate-950/85 backdrop-blur-md border border-emerald-400/80 px-2.5 py-1 rounded-xl shadow-xl w-fit">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span class="font-bebas text-sm sm:text-base tracking-wider text-emerald-400">WINDOW OPEN</span>
-                            <span class="text-[10px] font-mono text-slate-300 font-bold hidden sm:inline">★ #1 ORDER HERE</span>
+                            <span class="font-bebas text-base tracking-wider text-emerald-400">WINDOW OPEN</span>
+                            <span class="text-[10px] font-mono text-slate-300 font-bold">★ #1 ORDER HERE</span>
                         </div>
-                        <div class="p-2 sm:p-2.5 rounded-2xl bg-slate-950/90 backdrop-blur-md border border-yellow-400/70 shadow-2xl flex items-center justify-between gap-2.5">
+                        <div class="p-2.5 rounded-2xl bg-slate-950/90 backdrop-blur-md border border-yellow-400/70 shadow-2xl flex items-center justify-between gap-2.5">
                             <div class="flex items-center gap-2">
-                                <span class="text-xl sm:text-2xl animate-bounce">👋</span>
+                                <span class="text-2xl animate-bounce">👋</span>
                                 <div class="leading-tight">
-                                    <div class="text-xs sm:text-sm font-black text-white font-outfit">"Step right up!"</div>
-                                    <div class="text-[10px] sm:text-[11px] text-yellow-400 font-semibold">New Jersey Flavor ★ NC Savor</div>
+                                    <div class="text-sm font-black text-white font-outfit">"Step right up!"</div>
+                                    <div class="text-[11px] text-yellow-400 font-semibold">New Jersey Flavor ★ NC Savor</div>
                                 </div>
                             </div>
                             <a href="#interactive-menu" 
-                               class="py-1 px-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-[11px] sm:text-xs uppercase tracking-wider shadow whitespace-nowrap transition-transform active:scale-95">
+                               class="py-1 px-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 text-slate-950 font-black text-xs uppercase tracking-wider shadow whitespace-nowrap transition-transform active:scale-95">
                                 Order ↓
                             </a>
                         </div>
@@ -202,16 +208,17 @@
                     <!-- INTERACTIVE COUNTER BELL HOTSPOT (Positioned directly over the brass bell on the counter) -->
                     <button onclick="triggerServiceBell()" 
                             id="counter-bell-hotspot"
-                            class="service-bell-trigger absolute top-[74%] left-[28.6%] -translate-x-1/2 -translate-y-1/2 z-30 group/bell cursor-pointer focus:outline-none transition-transform hover:scale-110 active:scale-90"
+                            class="service-bell-trigger absolute top-[75%] left-[21%] sm:top-[74%] sm:left-[28.6%] -translate-x-1/2 -translate-y-1/2 z-30 group/bell cursor-pointer focus:outline-none transition-transform hover:scale-110 active:scale-90"
                             title="Tap to Ring Brass Counter Bell!">
                         <!-- Pulsing Ripple Rings -->
-                        <span class="absolute -inset-3 rounded-full bg-yellow-400/60 animate-ping pointer-events-none"></span>
-                        <span class="absolute -inset-6 rounded-full bg-amber-500/40 animate-pulse pointer-events-none"></span>
+                        <span class="absolute -inset-1.5 sm:-inset-3 rounded-full bg-yellow-400/60 animate-ping pointer-events-none"></span>
+                        <span class="hidden sm:block absolute -inset-6 rounded-full bg-amber-500/40 animate-pulse pointer-events-none"></span>
                         
                         <!-- Golden Hotspot Pill directly on the bell -->
-                        <div class="relative flex items-center gap-1.5 bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-slate-950 px-3.5 py-1.5 rounded-full shadow-[0_0_25px_rgba(250,204,21,1)] border-2 border-white font-black text-[11px] sm:text-xs uppercase tracking-wider animate-bounce select-none">
-                            <span class="text-base sm:text-lg">🛎️</span>
-                            <span>TAP TO RING!</span>
+                        <div class="relative flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-slate-950 px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-full shadow-[0_0_20px_rgba(250,204,21,0.95)] border-2 border-white font-black text-[10px] sm:text-xs uppercase tracking-wider animate-bounce select-none">
+                            <span class="text-sm sm:text-lg">🛎️</span>
+                            <span class="hidden sm:inline">TAP TO RING!</span>
+                            <span class="sm:hidden">RING</span>
                         </div>
                     </button>
 
